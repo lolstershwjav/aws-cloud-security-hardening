@@ -1,0 +1,22 @@
+{
+  "terraform": {
+    "required_version": ">= 1.5.0",
+    "required_providers": {"aws": {"source": "hashicorp/aws", "version": "~> 5.0"}}
+  },
+  "variable": {
+    "region": {"type": "string", "default": "us-east-2"},
+    "bucket_name": {"type": "string", "description": "Globally unique disposable sandbox bucket name"}
+  },
+  "provider": {"aws": {"region": "${var.region}"}},
+  "resource": {
+    "aws_s3_bucket": {"lab": {"bucket": "${var.bucket_name}"}},
+    "aws_s3_bucket_public_access_block": {"lab": {"bucket": "${aws_s3_bucket.lab.id}", "block_public_acls": true, "block_public_policy": true, "ignore_public_acls": true, "restrict_public_buckets": true}},
+    "aws_s3_bucket_versioning": {"lab": {"bucket": "${aws_s3_bucket.lab.id}", "versioning_configuration": [{"status": "Enabled"}]}},
+    "aws_s3_bucket_server_side_encryption_configuration": {"lab": {"bucket": "${aws_s3_bucket.lab.id}", "rule": [{"apply_server_side_encryption_by_default": [{"sse_algorithm": "AES256"}]}]}},
+    "aws_s3_bucket_ownership_controls": {"lab": {"bucket": "${aws_s3_bucket.lab.id}", "rule": [{"object_ownership": "BucketOwnerEnforced"}]}},
+    "aws_vpc": {"lab": {"cidr_block": "10.42.0.0/24"}},
+    "aws_security_group": {"lab": {"name": "isolated-portfolio-lab", "vpc_id": "${aws_vpc.lab.id}", "description": "No inbound or outbound access", "ingress": [], "egress": []}},
+    "aws_cloudwatch_log_group": {"lab": {"name": "/portfolio/security-lab", "retention_in_days": 30}},
+    "aws_iam_policy": {"lab": {"name": "PortfolioReadOnlyObject", "policy": "${jsonencode({ Version = \"2012-10-17\", Statement = [{ Effect = \"Allow\", Action = [\"s3:GetObject\"], Resource = [\"${aws_s3_bucket.lab.arn}/reports/*\"] }] })}"}}
+  }
+}
