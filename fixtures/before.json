@@ -1,0 +1,151 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket_public_access_block.lab",
+      "type": "aws_s3_bucket_public_access_block",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_versioning.lab",
+      "type": "aws_s3_bucket_versioning",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "versioning_configuration": [
+            {
+              "status": "Disabled"
+            }
+          ]
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_server_side_encryption_configuration.lab",
+      "type": "aws_s3_bucket_server_side_encryption_configuration",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {
+                  "sse_algorithm": "none"
+                }
+              ]
+            }
+          ]
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_ownership_controls.lab",
+      "type": "aws_s3_bucket_ownership_controls",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "rule": [
+            {
+              "object_ownership": "ObjectWriter"
+            }
+          ]
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_security_group.lab",
+      "type": "aws_security_group",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "ingress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "ipv6_cidr_blocks": []
+            }
+          ]
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_cloudwatch_log_group.lab",
+      "type": "aws_cloudwatch_log_group",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "retention_in_days": 0
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_iam_policy.lab",
+      "type": "aws_iam_policy",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": [\"*\"], \"Resource\": [\"*\"]}]}"
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_cloudtrail.lab",
+      "type": "aws_cloudtrail",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "enable_logging": false,
+          "is_multi_region_trail": false,
+          "enable_log_file_validation": false,
+          "include_global_service_events": false
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_ebs_volume.lab",
+      "type": "aws_ebs_volume",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "encrypted": false
+        },
+        "after_unknown": {}
+      }
+    }
+  ]
+}
