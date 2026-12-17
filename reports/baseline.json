@@ -1,0 +1,130 @@
+[
+  {
+    "control": "AWS-01",
+    "resource": "aws_s3_bucket_public_access_block.lab",
+    "title": "Block public ACLs",
+    "severity": "high",
+    "status": "fail",
+    "remediation": "Enable block_public_acls."
+  },
+  {
+    "control": "AWS-02",
+    "resource": "aws_s3_bucket_public_access_block.lab",
+    "title": "Block public bucket policies",
+    "severity": "high",
+    "status": "fail",
+    "remediation": "Enable block_public_policy."
+  },
+  {
+    "control": "AWS-03",
+    "resource": "aws_s3_bucket_public_access_block.lab",
+    "title": "Ignore public ACLs",
+    "severity": "high",
+    "status": "fail",
+    "remediation": "Enable ignore_public_acls."
+  },
+  {
+    "control": "AWS-04",
+    "resource": "aws_s3_bucket_public_access_block.lab",
+    "title": "Restrict public buckets",
+    "severity": "high",
+    "status": "fail",
+    "remediation": "Enable restrict_public_buckets."
+  },
+  {
+    "control": "AWS-05",
+    "resource": "aws_s3_bucket_versioning.lab",
+    "title": "Versioning explicitly enabled",
+    "severity": "medium",
+    "status": "fail",
+    "remediation": "Enable bucket versioning."
+  },
+  {
+    "control": "AWS-06",
+    "resource": "aws_s3_bucket_server_side_encryption_configuration.lab",
+    "title": "Encryption algorithm configured",
+    "severity": "high",
+    "status": "fail",
+    "remediation": "Configure supported encryption."
+  },
+  {
+    "control": "AWS-07",
+    "resource": "aws_s3_bucket_ownership_controls.lab",
+    "title": "Bucket owner enforced",
+    "severity": "medium",
+    "status": "fail",
+    "remediation": "Enforce bucket ownership."
+  },
+  {
+    "control": "AWS-08",
+    "resource": "aws_security_group.lab",
+    "title": "No unrestricted IPv4/IPv6 inbound CIDR",
+    "severity": "high",
+    "status": "fail",
+    "remediation": "Remove world-open ingress; evaluate actual requirements."
+  },
+  {
+    "control": "AWS-09",
+    "resource": "aws_cloudwatch_log_group.lab",
+    "title": "Retention at least 30 days",
+    "severity": "medium",
+    "status": "fail",
+    "remediation": "Configure retention to match policy."
+  },
+  {
+    "control": "AWS-10",
+    "resource": "aws_iam_policy.lab",
+    "title": "No wildcard Allow actions",
+    "severity": "high",
+    "status": "fail",
+    "remediation": "Scope actions to reviewed operations."
+  },
+  {
+    "control": "AWS-11",
+    "resource": "aws_iam_policy.lab",
+    "title": "No all-resource Allow statements",
+    "severity": "medium",
+    "status": "fail",
+    "remediation": "Scope resources when supported; review justified exceptions."
+  },
+  {
+    "control": "AWS-12",
+    "resource": "aws_cloudtrail.lab",
+    "title": "Trail logging enabled",
+    "severity": "high",
+    "status": "fail",
+    "remediation": "Enable trail logging."
+  },
+  {
+    "control": "AWS-13",
+    "resource": "aws_cloudtrail.lab",
+    "title": "Multi-region trail",
+    "severity": "medium",
+    "status": "fail",
+    "remediation": "Review multi-region coverage."
+  },
+  {
+    "control": "AWS-14",
+    "resource": "aws_cloudtrail.lab",
+    "title": "Log file validation enabled",
+    "severity": "medium",
+    "status": "fail",
+    "remediation": "Enable log file validation."
+  },
+  {
+    "control": "AWS-15",
+    "resource": "aws_cloudtrail.lab",
+    "title": "Global service events included",
+    "severity": "medium",
+    "status": "fail",
+    "remediation": "Include global service events if applicable."
+  },
+  {
+    "control": "AWS-16",
+    "resource": "aws_ebs_volume.lab",
+    "title": "Volume encryption enabled",
+    "severity": "high",
+    "status": "fail",
+    "remediation": "Create encrypted volume; plan migration if needed."
+  }
+]
